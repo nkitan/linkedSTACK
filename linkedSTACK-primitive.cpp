@@ -27,13 +27,15 @@ int main()
  std::cout<<"4.EXIT\n";
  std::cout<<"ENTER CHOICE:\n";
 
- std::cin>>choice;
+ if(!(std::cin>>choice))
+  goto end;
  
  if(choice==1)
  {
   clrs();
   std::cout<<"[-] ENTER INFORMATION:";
-  std::cin>>value;
+  if(!(std::cin>>value))
+   goto end;
   mainpointer=CreateNode(value);
 
   if(mainpointer==NULL)
@@ -41,12 +43,13 @@ int main()
   	 std::cout<<"[ERROR] CANNOT CREATE NODE!";
   	 std::cout<<"\n[+] Aborting!";
   }
-  Push(mainpointer);
+  else
+   Push(mainpointer);
  }
  
  else if(choice==2)
  {   
- 	char temp;
+ 	char temp='\0';
  	 std::cout<<"[-] ARE YOU SURE?";
  	 std::cin>>temp;
  	 if(temp=='y' || temp=='Y')
@@ -65,6 +68,7 @@ int main()
  else if(choice==4)
  {   
    std::cout<<"[-] EXIT? (Y/N)";
+   exiit='\0';
    std::cin>>exiit;
    if(exiit=='y' || exiit=='Y')
     {
@@ -92,6 +96,13 @@ int main()
  clrs();
  goto start;
  end:
+ while(top!=NULL)
+  {
+   Node *pt;
+   pt=top;
+   top=top->next;
+   delete pt;
+  }
  return 0;
 }
 
@@ -108,6 +119,8 @@ return ptr;
 void Push(Node *fresh)
 {
 	Node *save;
+	if(fresh==NULL)
+	 return;
 	if(top==NULL)
 	 top = fresh;
 

@@ -1,3 +1,5 @@
+#pragma once
+
 #include<iostream>
 #include<stdlib.h>
 
@@ -6,7 +8,7 @@ inline void clrs();
 
 inline char gtch()
 {
-     char ch;
+     char ch = '\0';
      std::cin>>ch;
      return ch;
 }

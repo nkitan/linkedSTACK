@@ -2,14 +2,17 @@
 
 A linked-list implementation of a stack (LIFO) written in C++, with a
 menu-driven CLI. Written for learning purposes — it is the author's first
-repository, and bugs are known to exist; help with them is welcome.
+repository.
 
 ## Features
 
 - Push, pop and display operations (modular functions)
 - Menu-driven CLI (push / pop / display / exit)
 - Dynamically allocated nodes — storage grows with use
-- `collectGarbage()` helper frees the remaining nodes
+- `collectGarbage()` helper frees the remaining nodes (run on exit/EOF in
+  both variants)
+- EOF or non-numeric menu input exits cleanly instead of looping, and
+  popping an empty stack reports an error without printing a popped value
 - Two variants: `linkedSTACK.cpp` (class-based `Stack`) and
   `linkedSTACK-primitive.cpp` (plain functions)
 
@@ -72,8 +75,7 @@ g++ -std=c++17 -Wall -Wextra -o linkedSTACK linkedSTACK.cpp
 
 ## Disclaimer
 
-This is for learning purposes; the author knows it has bugs — help fixing
-them is welcome. It is also the author's first repository.
+This is for learning purposes. It is also the author's first repository.
 
 ## License
 

@@ -16,6 +16,10 @@ Node * CreateNode(int val){
 void Push(Node *fresh){
  Node *save;
 
+ if(fresh==NULL){
+  return;
+ }
+
  if(top==NULL){
   top = fresh;
  }
@@ -70,6 +74,8 @@ int main()
 
  Node *node;
 
+ Stack stack;
+
 while(!exit){
  std::cout<<"\n1.PUSH\n";
  std::cout<<"2.POP\n";
@@ -77,15 +83,20 @@ while(!exit){
  std::cout<<"4.EXIT\n";
  std::cout<<"ENTER CHOICE:\n";
 
- Stack stack;
- std::cin>>choice;
+ if(!(std::cin>>choice)){
+   // EOF or non-numeric input: exit instead of spinning on a dead stream.
+   break;
+ }
  
  switch (choice)
  {
  case 1:  
     clrs();
     std::cout<<"[-] ENTER INFORMATION:\n";
-    std::cin>>value;
+    if(!(std::cin>>value)){
+      exit = true;
+      break;
+    }
     
     node=stack.CreateNode(value);
     
@@ -101,7 +112,12 @@ while(!exit){
 
  case 2:
   clrs();
-  std::cout<<"POPPED- "<<stack.Pop();   
+  if(top==NULL){
+   std::cout<<"[ERROR] CANNOT DELETE EMPTY LIST\n";
+  }
+  else{
+   std::cout<<"POPPED- "<<stack.Pop();
+  }
   break;
 
  case 3:
@@ -112,6 +128,7 @@ while(!exit){
  
  case 4:
     std::cout<<"[-] EXIT? (Y/N)";
+    temp = '\0';
     std::cin>>temp;
     if(temp=='y' || temp=='Y')
       exit = true;
@@ -124,6 +141,7 @@ while(!exit){
      break;
   }
 }
+ stack.collectGarbage();
  clrs();
  return 0;
 }
