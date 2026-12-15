@@ -28,3 +28,7 @@ FEATURES
 
 DISCLAIMER: This is for learing purposes , i know it has bugs. help me out with them?
 and it also happens to be my first repository.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
